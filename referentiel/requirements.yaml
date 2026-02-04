@@ -1,0 +1,1826 @@
+# Référentiel CNIL - Entrepôt de Données de Santé (EDS)
+# Source: https://www.cnil.fr/sites/cnil/files/atoms/files/referentiel_entrepot.pdf
+# Check-list: https://www.cnil.fr/sites/default/files/atoms/files/check-list_de_conformite_referentiel-donnes-sante.pdf
+
+metadata:
+  version: "3.0"
+  last_updated: "2025-02-04"
+  source: "CNIL - Référentiel relatif aux traitements de données à caractère personnel mis en œuvre à des fins de création d'entrepôts de données de santé"
+  checklist_reference: "Check-list de conformité CNIL"
+
+categories:
+  # ============================================
+  # CHAMP D'APPLICATION ET FINALITÉS
+  # ============================================
+  GOV-CHA:
+    name: "Champ d'application"
+    description: "Vérification de l'applicabilité du référentiel"
+    scope: "organizational"
+    checklist_section: "1"
+
+  GOV-FIN:
+    name: "Finalités"
+    description: "Exigences relatives aux finalités de l'entrepôt"
+    scope: "organizational"
+    checklist_section: "3.1"
+
+  # ============================================
+  # GOUVERNANCE
+  # ============================================
+  GOV-PIL:
+    name: "Comité de pilotage"
+    description: "Exigences relatives au comité de pilotage de l'EDS"
+    scope: "organizational"
+    checklist_section: "3.2"
+
+  GOV-ETH:
+    name: "Comité scientifique et éthique"
+    description: "Exigences relatives au comité scientifique et éthique"
+    scope: "organizational"
+    checklist_section: "3.2"
+
+  GOV-JUR:
+    name: "Bases légales"
+    description: "Exigences relatives aux fondements juridiques du traitement"
+    scope: "organizational"
+    checklist_section: "4"
+
+  GOV-DON:
+    name: "Données personnelles"
+    description: "Exigences relatives aux données pouvant être incluses dans l'EDS"
+    scope: "data-governance"
+    checklist_section: "5"
+
+  GOV-ACC:
+    name: "Accès aux informations"
+    description: "Exigences relatives aux destinataires et accès aux données"
+    scope: "iam"
+    checklist_section: "6"
+
+  GOV-DUR:
+    name: "Durées de conservation"
+    description: "Exigences relatives aux durées de conservation des données"
+    scope: "data-governance"
+    checklist_section: "7"
+
+  GOV-INF:
+    name: "Information des personnes"
+    description: "Exigences relatives à l'information des patients et professionnels"
+    scope: "organizational"
+    checklist_section: "8"
+
+  GOV-DRO:
+    name: "Droits des personnes"
+    description: "Exigences relatives à l'exercice des droits RGPD"
+    scope: "organizational"
+    checklist_section: "9"
+
+  GOV-SOU:
+    name: "Sous-traitants"
+    description: "Exigences relatives aux sous-traitants"
+    scope: "organizational"
+    checklist_section: "11"
+
+  GOV-TRA:
+    name: "Transferts hors UE"
+    description: "Exigences relatives aux transferts de données hors Union Européenne"
+    scope: "organizational"
+    checklist_section: "12"
+
+  GOV-AIP:
+    name: "Analyse d'impact (AIPD)"
+    description: "Exigences relatives à l'analyse d'impact sur la protection des données"
+    scope: "organizational"
+    checklist_section: "13"
+
+  # ============================================
+  # SÉCURITÉ TECHNIQUE
+  # ============================================
+  SEC-RES:
+    name: "Sécurité Réseau"
+    description: "Exigences relatives à la sécurité des flux réseau et au cloisonnement"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-LOG:
+    name: "Sécurité Logique et Stockage"
+    description: "Exigences relatives au stockage, chiffrement et séparation logique des données"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-ALI:
+    name: "Alimentation de l'entrepôt"
+    description: "Exigences relatives aux circuits de collecte et d'alimentation des données"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-PSE:
+    name: "Pseudonymisation"
+    description: "Exigences relatives à la pseudonymisation des données patients et professionnels"
+    scope: "data-processing"
+    checklist_section: "10"
+
+  SEC-PHY:
+    name: "Sécurité Physique"
+    description: "Exigences relatives à la sécurité physique des infrastructures"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-HAB:
+    name: "Habilitations"
+    description: "Exigences relatives aux profils d'habilitation et gestion des accès"
+    scope: "iam"
+    checklist_section: "10"
+
+  SEC-AUT:
+    name: "Authentification"
+    description: "Exigences relatives à l'authentification des utilisateurs et systèmes"
+    scope: "iam"
+    checklist_section: "10"
+
+  SEC-ESP:
+    name: "Espaces de travail"
+    description: "Exigences relatives aux espaces de travail des chercheurs"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-EXP:
+    name: "Exportation"
+    description: "Exigences relatives à l'exportation et l'anonymisation des données"
+    scope: "data-processing"
+    checklist_section: "10"
+
+  SEC-SEN:
+    name: "Sensibilisation"
+    description: "Exigences relatives à la formation et sensibilisation des utilisateurs"
+    scope: "organizational"
+    checklist_section: "10"
+
+  SEC-JOU:
+    name: "Journalisation"
+    description: "Exigences relatives à la traçabilité et aux logs"
+    scope: "infrastructure"
+    checklist_section: "10"
+
+  SEC-REI:
+    name: "Réidentification"
+    description: "Exigences relatives aux procédures de réidentification"
+    scope: "data-processing"
+    checklist_section: "10"
+
+  SEC-INC:
+    name: "Incidents"
+    description: "Exigences relatives à la gestion des incidents de sécurité"
+    scope: "organizational"
+    checklist_section: "10"
+
+requirements:
+  # ============================================
+  # GOV-CHA - CHAMP D'APPLICATION (Section 1)
+  # ============================================
+  GOV-CHA-1:
+    category: GOV-CHA
+    checklist_ref: "1.3"
+    title: "Applicabilité du référentiel"
+    description: "L'entrepôt envisagé entre dans le champ d'application du référentiel (voir les quatre situations dans lesquelles le référentiel ne s'applique pas)."
+    verification_points:
+      - "L'entrepôt n'est pas mis en œuvre par une société privée sur le fondement de son intérêt légitime"
+      - "L'entrepôt n'est pas uniquement aux fins de médecine préventive, diagnostics, administration de soins"
+      - "L'entrepôt n'est pas basé sur le consentement explicite"
+      - "L'entrepôt n'est pas apparié avec la base principale du SNDS"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Documentation de conformité au référentiel"
+
+  # ============================================
+  # GOV-FIN - FINALITÉS (Section 3.1)
+  # ============================================
+  GOV-FIN-1:
+    category: GOV-FIN
+    checklist_ref: "3.1.1"
+    title: "Réutilisation des données"
+    description: "L'entrepôt est mis en œuvre afin de permettre la réutilisation des données qu'il contient (recherche, évaluations, calcul d'indicateurs, etc.)."
+    verification_points:
+      - "Finalité de réutilisation documentée"
+      - "Recherche et études prévues"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Documentation des finalités"
+
+  GOV-FIN-2:
+    category: GOV-FIN
+    checklist_ref: "3.1.2"
+    title: "Usages autorisés"
+    description: "Toute utilisation uniquement des données de l'entrepôt par le responsable de traitement et pour son usage exclusif, l'est à des fins de : production d'indicateurs et pilotage stratégique sous responsabilité du DIM ; amélioration de la qualité de l'information médicale ou optimisation du codage PMSI ; fonctionnement d'outils d'aide au diagnostic ; réalisation d'études de faisabilité (pré-screening) ; réalisation de recherches, études et évaluations dans le domaine de la santé."
+    verification_points:
+      - "Production d'indicateurs sous responsabilité DIM"
+      - "Amélioration qualité information médicale / PMSI"
+      - "Outils d'aide au diagnostic"
+      - "Études de faisabilité"
+      - "Recherches et évaluations santé"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Liste des usages autorisés"
+
+  GOV-FIN-3:
+    category: GOV-FIN
+    checklist_ref: "3.1.4"
+    title: "Usages interdits"
+    description: "Les données ne sont et ne seront pas exploitées : à des fins de promotion des produits mentionnés au II de l'article L. 5311-1 CSP en direction de professionnels de santé ou d'établissements de santé ; à des fins d'exclusion de garanties des contrats d'assurance, ni de modification de cotisations ou de primes d'assurance."
+    verification_points:
+      - "Pas de promotion de produits de santé"
+      - "Pas d'utilisation pour exclusion d'assurance"
+      - "Pas de modification de cotisations/primes"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Engagement de non-utilisation"
+
+  # ============================================
+  # GOV-PIL - GOUVERNANCE PILOTAGE (Section 3.2)
+  # ============================================
+  GOV-PIL-1:
+    category: GOV-PIL
+    checklist_ref: "3.2.1"
+    title: "Gouvernance de l'entrepôt"
+    description: "Une gouvernance est prévue pour organiser et encadrer le fonctionnement de l'entrepôt (au besoin avec des instances mutualisées si le responsable de traitement souhaite mettre en œuvre plusieurs entrepôts de données différents)."
+    verification_points:
+      - "Gouvernance formalisée"
+      - "Instances définies"
+      - "Mutualisation documentée si applicable"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Charte de gouvernance"
+      - "Règlement intérieur"
+
+  GOV-PIL-2:
+    category: GOV-PIL
+    checklist_ref: "3.2.2"
+    title: "Comité de pilotage"
+    description: "Une première instance (comité de pilotage ou équivalent) détermine les orientations stratégiques et scientifiques de l'entrepôt. Cette instance : tient une liste exhaustive des données de l'entrepôt et justifie de leur nécessité ; fait intervenir un DIM ainsi qu'un représentant de la conférence ou de la commission médicale d'établissement (si applicable)."
+    verification_points:
+      - "Comité de pilotage constitué"
+      - "DIM membre du comité"
+      - "Représentant CME membre"
+      - "Liste exhaustive des données maintenue"
+      - "Justification de nécessité documentée"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Composition du COPIL"
+      - "Inventaire des données"
+      - "Justifications de nécessité"
+
+  # ============================================
+  # GOV-ETH - COMITÉ SCIENTIFIQUE ET ÉTHIQUE (Section 3.2)
+  # ============================================
+  GOV-ETH-1:
+    category: GOV-ETH
+    checklist_ref: "3.2.3"
+    title: "Comité scientifique et éthique - Avis préalable"
+    description: "Une seconde instance (comité scientifique et éthique, ou équivalent) rend, de manière systématique, un avis préalable et motivé sur les propositions de projets nécessitant la réutilisation des données de l'entrepôt. Seuls les projets ayant été examinés peuvent avoir recours à l'entrepôt, et l'avis de la seconde instance est communiqué sans délai au porteur de projet ; une liste des traitements sur lesquels le comité s'est prononcé est communiquée de façon périodique, au moins une fois par an, au délégué à la protection des données du responsable de traitement."
+    verification_points:
+      - "Comité constitué"
+      - "Avis préalable obligatoire"
+      - "Communication sans délai au porteur de projet"
+      - "Liste annuelle au DPO"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Procédure d'examen des demandes"
+      - "Registre des décisions"
+
+  GOV-ETH-2:
+    category: GOV-ETH
+    checklist_ref: "3.2.3.4"
+    title: "Composition du comité scientifique et éthique"
+    description: "Cette seconde instance (comité scientifique et éthique, ou équivalent) est composée : d'au moins une personne impliquée dans l'éthique en santé ; d'une personne indépendante du responsable de traitement ; de professionnels de santé et professionnels médico-sociaux ; de chercheurs ; d'un représentant des usagers ou d'une association de patients."
+    verification_points:
+      - "Personne impliquée en éthique santé"
+      - "Personne indépendante"
+      - "Professionnels de santé/médico-sociaux"
+      - "Chercheurs"
+      - "Représentant des usagers/association patients"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Liste des membres du comité"
+
+  # ============================================
+  # GOV-JUR - BASES LÉGALES (Section 4)
+  # ============================================
+  GOV-JUR-1:
+    category: GOV-JUR
+    checklist_ref: "4"
+    title: "Mission d'intérêt public"
+    description: "L'entrepôt permet au responsable de traitement d'exercer sa ou ses mission(s) d'intérêt public (base légale du traitement - article 6-1-e du RGPD). Note : le caractère d'intérêt public de la mission du responsable de traitement doit être distingué de l'exigence d'intérêt public imposée pour les finalités des traitements mis en œuvre dans le domaine de la santé."
+    verification_points:
+      - "Base légale documentée"
+      - "Mission d'intérêt public identifiée"
+      - "Distinction avec recherches ultérieures"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Documentation base légale"
+
+  # ============================================
+  # GOV-DON - DONNÉES PERSONNELLES (Section 5)
+  # ============================================
+  GOV-DON-1:
+    category: GOV-DON
+    checklist_ref: "5.1"
+    title: "Source des données collectées"
+    description: "Les données collectées et traitées par le responsable de traitement sont uniquement : des données figurant dans le dossier médical et administratif ou dossier unique informatisé de la personne concernée et dont la collecte est justifiée par sa prise en charge et/ou ; des données issues de projets de recherches, études et évaluations dans le domaine de la santé précédemment réalisés et dont leur durée de conservation n'a pas expiré."
+    verification_points:
+      - "Données du dossier médical/administratif uniquement"
+      - "Ou données de recherches antérieures"
+      - "Durée de conservation non expirée"
+      - "Pas de collecte ad hoc"
+    gcp_components:
+      - "Data Catalog"
+    artifacts:
+      - "Inventaire des sources de données"
+
+  GOV-DON-2:
+    category: GOV-DON
+    checklist_ref: "5.2.1.1"
+    title: "Séparation des données directement identifiantes"
+    description: "Les données directement identifiantes éventuellement collectées mentionnées au point 5.2.1.1 sont conservées dans un espace distinct des autres données."
+    verification_points:
+      - "Espace de stockage distinct"
+      - "Séparation physique ou logique"
+      - "Contrôle d'accès différencié"
+    gcp_components:
+      - "BigQuery (separate dataset)"
+      - "GCS (separate bucket)"
+      - "IAM"
+
+  GOV-DON-3:
+    category: GOV-DON
+    checklist_ref: "5.2.1.2"
+    title: "Données sensibles autorisées"
+    description: "Aucune donnée sensible, autre que celles mentionnées au point 5.2.1.2, n'est collectée."
+    verification_points:
+      - "Liste des données sensibles conforme"
+      - "Pas de données sensibles non autorisées"
+    gcp_components:
+      - "Data Catalog"
+      - "Cloud DLP"
+    artifacts:
+      - "Liste des données sensibles"
+
+  GOV-DON-4:
+    category: GOV-DON
+    checklist_ref: "5.2.2"
+    title: "Données professionnels autorisées"
+    description: "Aucune donnée concernant les professionnels, autre que celles mentionnées au point 5.2.2., n'est collectée."
+    verification_points:
+      - "Liste des données professionnels conforme"
+      - "Pas de données professionnels non autorisées"
+    gcp_components:
+      - "Data Catalog"
+    artifacts:
+      - "Liste des données professionnels"
+
+  GOV-DON-5:
+    category: GOV-DON
+    checklist_ref: "5.3"
+    title: "Justification scientifique de la collecte"
+    description: "La collecte initiale des données est scientifiquement justifiée par la prise en charge sanitaire ou médico-sociale ou par la réalisation d'un projet de recherche, d'étude ou d'évaluation spécifique et prévue par un protocole. Aucune donnée n'est collectée uniquement afin d'alimenter l'entrepôt."
+    verification_points:
+      - "Justification scientifique documentée"
+      - "Protocole de recherche si applicable"
+      - "Pas de collecte uniquement pour l'entrepôt"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Justifications de collecte"
+
+  GOV-DON-6:
+    category: GOV-DON
+    checklist_ref: "5.4"
+    title: "Justification par réutilisation"
+    description: "Pour toute réutilisation, la nécessité de traiter des données de l'entrepôt est justifiée, pour chaque catégorie, dans la demande soumise à l'instance compétente de gouvernance de l'entrepôt."
+    verification_points:
+      - "Formulaire de demande avec justification"
+      - "Validation par instance de gouvernance"
+      - "Justification par catégorie de données"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Formulaire de demande d'accès"
+      - "Registre des validations"
+
+  GOV-DON-7:
+    category: GOV-DON
+    checklist_ref: "5.5"
+    title: "Usage des données identifiantes"
+    description: "Les données directement identifiantes mentionnées au 5.2.1.1. du référentiel sont réunies dans l'entrepôt uniquement afin : de recontacter les patients pour participer à des études ultérieures ou les informer des projets de recherche ; de recontacter les patients suite à la découverte de caractéristiques génétiques pouvant être responsables d'une affection ; de recontacter les patients à la suite de découvertes annexes liées à l'identification de facteurs de risques ; d'avertir une personne d'un risque sanitaire auquel elle est exposée."
+    verification_points:
+      - "Usage limité aux finalités listées"
+      - "Recontact pour études"
+      - "Découvertes génétiques"
+      - "Facteurs de risques"
+      - "Alertes sanitaires"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Politique d'usage des données identifiantes"
+
+  GOV-DON-8:
+    category: GOV-DON
+    checklist_ref: "5.6"
+    title: "Justification des données identifiantes"
+    description: "Les données directement identifiantes mentionnées au 5.2.1.1. ne sont utilisées que pour des finalités justifiées par le responsable de traitement. Par exemple, l'information relative au jour de naissance d'une personne peut être collectée si la réalisation d'une recherche est conditionnée à un critère d'âge."
+    verification_points:
+      - "Chaque donnée identifiante justifiée"
+      - "Documentation des justifications"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Justifications données identifiantes"
+
+  GOV-DON-9:
+    category: GOV-DON
+    checklist_ref: "5.7"
+    title: "Réévaluation et suppression des données"
+    description: "La pertinence des données comprises dans l'entrepôt est ré-évaluée régulièrement par l'instance compétente de gouvernance. Cette pertinence s'apprécie au regard des projets menés et envisagés. Les données n'apparaissant plus nécessaires seront supprimées."
+    verification_points:
+      - "Réévaluation régulière"
+      - "Critères de pertinence définis"
+      - "Procédure de suppression"
+    gcp_components:
+      - "Lifecycle policies"
+      - "Scheduled deletion jobs"
+    artifacts:
+      - "Rapport de réévaluation"
+
+  GOV-DON-10:
+    category: GOV-DON
+    checklist_ref: "5.8"
+    title: "Stockage séparé des données sensibles"
+    description: "Sont stockées séparément des données pseudonymisées et en utilisant les procédés décrits dans les exigences de sécurité SEC-LOG-4 à SEC-LOG-6 : les données directement identifiantes ; les tables de correspondance ; les données génétiques ; les données de suivi de localisation."
+    verification_points:
+      - "Données identifiantes séparées"
+      - "Tables de correspondance séparées"
+      - "Données génétiques séparées"
+      - "Données de localisation séparées"
+      - "Conformité SEC-LOG-4 à SEC-LOG-6"
+    gcp_components:
+      - "BigQuery (separate datasets)"
+      - "Cloud KMS (separate keys)"
+      - "IAM"
+
+  # ============================================
+  # GOV-ACC - ACCÈS AUX INFORMATIONS (Section 6)
+  # ============================================
+  GOV-ACC-1:
+    category: GOV-ACC
+    checklist_ref: "6.1"
+    title: "Gestion des droits d'accès"
+    description: "Une attention particulière est prêtée à la gestion des droits d'accès des personnes habilitées à accéder aux données contenues dans l'entrepôt."
+    verification_points:
+      - "Politique d'accès documentée"
+      - "Procédure de gestion des droits"
+      - "Revue régulière des accès"
+    gcp_components:
+      - "IAM"
+      - "Policy Analyzer"
+
+  GOV-ACC-2:
+    category: GOV-ACC
+    checklist_ref: "6.2"
+    title: "Restriction accès données identifiantes"
+    description: "L'accès et l'usage des données directement identifiantes sont restreints aux finalités listées au point 5.5 et aux seules personnes chargées de la réalisation des opérations nécessaires à l'accomplissement de ces finalités."
+    verification_points:
+      - "Accès identifiants limité aux finalités 5.5"
+      - "Liste des personnes autorisées"
+      - "Traçabilité des accès"
+    gcp_components:
+      - "IAM"
+      - "Audit logs"
+
+  GOV-ACC-3:
+    category: GOV-ACC
+    checklist_ref: "6.3"
+    title: "Destinataires données pseudonymisées - Équipes recherche"
+    description: "Seules des équipes de recherche habilitées sont destinataires des données pseudonymisées (internes ou externes au responsable de traitement). Les données mises à leur disposition sont strictement nécessaires à la réalisation des objectifs de leurs projets de recherche, d'étude ou d'évaluation."
+    verification_points:
+      - "Équipes internes/externes identifiées"
+      - "Projets validés par gouvernance"
+      - "Données strictement nécessaires"
+    gcp_components:
+      - "IAM"
+      - "BigQuery authorized views"
+
+  GOV-ACC-4:
+    category: GOV-ACC
+    checklist_ref: "6.4"
+    title: "Destinataires données pseudonymisées - Personnel interne"
+    description: "En dehors des équipes de recherche, seul le personnel interne au responsable de traitement habilité est destinataire des données pseudonymisées. Les données mises à leur disposition sont strictement nécessaires à l'accomplissement de leurs missions."
+    verification_points:
+      - "Personnel interne habilité identifié"
+      - "Missions définies"
+      - "Données minimisées"
+    gcp_components:
+      - "IAM"
+
+  # ============================================
+  # GOV-DUR - DURÉES DE CONSERVATION (Section 7)
+  # ============================================
+  GOV-DUR-1:
+    category: GOV-DUR
+    checklist_ref: "7.1"
+    title: "Durée de conservation conforme RGPD"
+    description: "La durée de conservation des données répond aux critères énoncés à l'article 5.1.e du RGPD : les données sont conservées sous une forme permettant l'identification des personnes concernées pendant une durée n'excédant pas celle nécessaire au regard des finalités pour lesquelles elles sont traitées ; les données peuvent être conservées pour des durées plus longues dans la mesure où elles seront traitées exclusivement à des fins archivistiques dans l'intérêt public, à des fins de recherche scientifique ou historique ou à des fins statistiques conformément à l'article 89, paragraphe 1."
+    verification_points:
+      - "Durées de conservation définies"
+      - "Justification des durées"
+      - "Politique de rétention documentée"
+    gcp_components:
+      - "GCS lifecycle policies"
+      - "BigQuery table expiration"
+    artifacts:
+      - "Politique de rétention"
+
+  GOV-DUR-2:
+    category: GOV-DUR
+    checklist_ref: "7.2"
+    title: "Durée maximale de 20 ans"
+    description: "Les données mentionnées au 5.2.1.2 (données sensibles des personnes concernées) sont supprimées au plus tard 20 ans après leur collecte dans le cadre des soins ou des recherches. Les données mentionnées au 5.2.1.1 (données identifiantes des personnes concernées) sont supprimées lorsque le délai de conservation des données sensibles (du point 5.2.1.2) a expiré, et au plus tard 20 ans après leur collecte."
+    verification_points:
+      - "Durée max 20 ans données sensibles"
+      - "Suppression identifiants avec sensibles"
+      - "Traçabilité des suppressions"
+    gcp_components:
+      - "Lifecycle policies"
+      - "Scheduled jobs"
+
+  GOV-DUR-3:
+    category: GOV-DUR
+    checklist_ref: "7.3"
+    title: "Anonymisation ou destruction"
+    description: "À l'issue de ces durées, les données sont anonymisées ou détruites."
+    verification_points:
+      - "Procédure d'anonymisation"
+      - "Procédure de destruction"
+      - "Automatisation si possible"
+      - "Traçabilité"
+    gcp_components:
+      - "Cloud DLP"
+      - "Lifecycle policies"
+      - "Scheduled deletion jobs"
+
+  # ============================================
+  # GOV-INF - INFORMATION DES PERSONNES (Section 8)
+  # ============================================
+  GOV-INF-1:
+    category: GOV-INF
+    checklist_ref: "8.1"
+    title: "Information lors de la prise en charge"
+    description: "Une information des personnes dont les données ont été collectées lors de leur prise en charge concernant la constitution et le versement de leurs données dans l'entrepôt est prévue."
+    verification_points:
+      - "Note d'information rédigée"
+      - "Information au moment de la collecte"
+      - "Preuve d'information"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information patient"
+
+  GOV-INF-2:
+    category: GOV-INF
+    checklist_ref: "8.2.2.1"
+    title: "Information nouveaux patients - Individuelle"
+    description: "Les nouveaux patients, ainsi que ceux en cours de suivi, sont informés individuellement de la constitution de l'entrepôt. La note d'information à destination des personnes contient toutes les informations mentionnées à l'article 13 du RGPD."
+    verification_points:
+      - "Information individuelle"
+      - "Conformité article 13 RGPD"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information (art. 13)"
+
+  GOV-INF-3:
+    category: GOV-INF
+    checklist_ref: "8.2.2.2"
+    title: "Information nouveaux patients - Droits mis en avant"
+    description: "La note d'information met en avant la réutilisation des données ainsi que les modalités d'exercice des droits d'accès et d'opposition."
+    verification_points:
+      - "Réutilisation mise en avant"
+      - "Droits d'accès mentionnés"
+      - "Droit d'opposition mentionné"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information"
+
+  GOV-INF-4:
+    category: GOV-INF
+    checklist_ref: "8.2.3.1"
+    title: "Information anciens patients - Individuelle"
+    description: "Les patients admis antérieurement à la constitution de l'entrepôt et n'étant plus suivis sont informés individuellement de la constitution de l'entrepôt. La note d'information contient toutes les informations mentionnées à l'article 14 du RGPD. Si les patients ne peuvent être informés individuellement, le responsable de traitement invoque une dérogation à l'information individuelle."
+    verification_points:
+      - "Information individuelle ou exception justifiée"
+      - "Conformité article 14 RGPD"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information (art. 14)"
+      - "Justification exception si applicable"
+
+  GOV-INF-5:
+    category: GOV-INF
+    checklist_ref: "8.2.3.3"
+    title: "Information anciens patients - Droits mis en avant"
+    description: "La note d'information met en avant la réutilisation des données ainsi que les modalités d'exercice des droits d'accès et d'opposition."
+    verification_points:
+      - "Réutilisation mise en avant"
+      - "Modalités exercice droits"
+    gcp_components:
+      - "N/A (organizational)"
+
+  GOV-INF-6:
+    category: GOV-INF
+    checklist_ref: "8.2.3.4"
+    title: "Exception information individuelle - Justification"
+    description: "En cas de demande d'exception à l'obligation d'information individuelle pour la constitution de l'entrepôt, la dérogation invoquée par le responsable de traitement est justifiée par le fait que la fourniture de l'information exigerait un effort disproportionné, fondé par exemple sur : le nombre de personnes concernées ; l'ancienneté des données ; l'absence d'adresse postale ou électronique ; le coût et le temps de la délivrance des informations. L'exception ne s'applique qu'aux catégories de personnes pour laquelle la fourniture l'information exigerait un effort disproportionné."
+    verification_points:
+      - "Justification effort disproportionné"
+      - "Exception limitée aux catégories concernées"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Justification exception"
+
+  GOV-INF-7:
+    category: GOV-INF
+    checklist_ref: "8.2.3.5"
+    title: "Exception information individuelle - Mesures AIPD"
+    description: "Afin de pallier l'absence d'information individuelle, des mesures sont prévues et mises en œuvre afin de protéger les droits et libertés ainsi que les intérêts légitimes des personnes concernées. Ces mesures sont détaillées dans l'AIPD."
+    verification_points:
+      - "Mesures compensatoires définies"
+      - "Détails dans l'AIPD"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "AIPD avec mesures compensatoires"
+
+  GOV-INF-8:
+    category: GOV-INF
+    checklist_ref: "8.2.3.6"
+    title: "Information collective publique"
+    description: "En l'absence d'information individuelle, une information est rendue publiquement disponible, par exemple : diffusion d'une note d'information sur le site web ; mise en place d'un portail de transparence ; communications sur les réseaux sociaux, médias régionaux, associations de patients ; diffusion d'un communiqué de presse."
+    verification_points:
+      - "Note d'information sur site web"
+      - "Portail de transparence"
+      - "Communications publiques"
+      - "Communiqué de presse"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Preuves de publication"
+
+  GOV-INF-9:
+    category: GOV-INF
+    checklist_ref: "8.3.1"
+    title: "Information personnes recherches intégrées"
+    description: "Les personnes dont les données issues de recherches sont intégrées à l'entrepôt sont informées individuellement de cette réutilisation de leurs données, conformément aux dispositions de l'article 14 RGPD. En cas de recours à l'exception à l'obligation d'information individuelle, les conditions détaillées aux points 8.2.3.4 à 8.3.2.6 sont respectées."
+    verification_points:
+      - "Information individuelle"
+      - "Conformité article 14"
+      - "Ou exception conforme"
+    gcp_components:
+      - "N/A (organizational)"
+
+  GOV-INF-10:
+    category: GOV-INF
+    checklist_ref: "8.3.2"
+    title: "Durée conservation données recherches"
+    description: "La durée de conservation des données issues de la recherche n'a pas expiré."
+    verification_points:
+      - "Vérification durées de conservation"
+      - "Données non expirées"
+    gcp_components:
+      - "N/A (organizational)"
+
+  GOV-INF-11:
+    category: GOV-INF
+    checklist_ref: "8.4"
+    title: "Portail de transparence"
+    description: "Le responsable de traitement met en place un « portail de transparence » sur son site internet, informant les personnes concernées des projets de recherche réutilisant leurs données comprises dans l'entrepôt. Les notes d'information des patients renvoient vers ce portail de transparence. Les personnes concernées sont informées de chacune des réutilisations des données les concernant à des fins de recherche, d'étude ou d'évaluation."
+    verification_points:
+      - "Portail de transparence en ligne"
+      - "Liste des projets de recherche"
+      - "Renvoi depuis notes d'information"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "URL portail de transparence"
+
+  GOV-INF-12:
+    category: GOV-INF
+    checklist_ref: "8.5.1"
+    title: "Information professionnels - Nouveaux"
+    description: "Les professionnels exerçant au sein des établissements du responsable de traitement postérieurement à la mise en œuvre de l'entrepôt et dont les données sont versées à l'entrepôt sont informés de façon individuelle et par écrit de toutes les mentions prévues par l'article 13 du RGPD. L'information est au moins diffusée en commission ou en conférence médicale d'établissement, sur l'intranet de celui-ci et à l'aide d'affiches dans les lieux de repos des personnels."
+    verification_points:
+      - "Information écrite individuelle"
+      - "Diffusion en CME"
+      - "Affichage intranet"
+      - "Affiches lieux de repos"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information professionnels"
+
+  GOV-INF-13:
+    category: GOV-INF
+    checklist_ref: "8.5.2"
+    title: "Information professionnels - Anciens"
+    description: "Si l'entrepôt contient des données de professionnels n'exerçant pas ou plus au sein des établissements lors de la mise en œuvre de l'entrepôt, et que le responsable de traitement n'est pas l'employeur des professionnels : une information individuelle par écrit de chacun d'entre eux comprenant les mentions prévues à l'article 14 du RGPD est réalisée."
+    verification_points:
+      - "Information écrite individuelle"
+      - "Conformité article 14"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Note d'information professionnels (art. 14)"
+
+  # ============================================
+  # GOV-DRO - DROITS DES PERSONNES (Section 9)
+  # ============================================
+  GOV-DRO-1:
+    category: GOV-DRO
+    checklist_ref: "9.1"
+    title: "Campagne d'information préalable"
+    description: "Une information générale, à destination des professionnels de santé et des patients est réalisée par le responsable de traitement en complément de l'information individuelle et préalablement à la mise en place de l'entrepôt. Cette information générale s'effectue via une campagne d'information publique, par exemple sur les réseaux sociaux, au sein des établissements et par la publication d'encarts dans la presse régionale."
+    verification_points:
+      - "Campagne réalisée"
+      - "Délai d'un mois avant traitement"
+      - "Preuves de diffusion"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Preuves campagne d'information"
+
+  GOV-DRO-2:
+    category: GOV-DRO
+    checklist_ref: "9.2"
+    title: "Droits RGPD"
+    description: "Les professionnels et les patients peuvent exercer les droits suivants dans les conditions prévues par le RGPD : droit d'accès, droit de rectification, droit à l'effacement, droit à la limitation du traitement, droit d'opposition."
+    verification_points:
+      - "Procédure d'exercice des droits"
+      - "Tous les droits couverts"
+      - "Délais de réponse respectés"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Procédure exercice des droits"
+
+  GOV-DRO-3:
+    category: GOV-DRO
+    checklist_ref: "9.4"
+    title: "Droit d'opposition facilité"
+    description: "Le droit d'opposition du patient peut être exercé par tout moyen. Par ailleurs, les personnes peuvent s'opposer au traitement des données les concernant dans l'entrepôt dès leur information."
+    verification_points:
+      - "Opposition par tout moyen"
+      - "Opposition possible dès l'information"
+      - "Document papier ou case à cocher"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Formulaire d'opposition"
+
+  GOV-DRO-4:
+    category: GOV-DRO
+    checklist_ref: "9.5"
+    title: "Personnel formé et habilité"
+    description: "Une personne spécifiquement formée et habilitée (par exemple, le DPO du responsable de traitement) s'assure de l'exercice des droits des personnes concernées. Ses coordonnées sont communiquées aux personnes concernées et figurent dans les différents supports d'information."
+    verification_points:
+      - "Personnel formé identifié"
+      - "Coordonnées communiquées"
+      - "DPO si applicable"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Coordonnées contact"
+      - "Attestations de formation"
+
+  GOV-DRO-5:
+    category: GOV-DRO
+    checklist_ref: "9.6"
+    title: "Mécanismes exercice des droits"
+    description: "Des mécanismes sont prévus pour garantir l'exercice des droits des personnes, lorsque les données identifiantes ou moyens de correspondance avec l'identité ne sont pas conservés. Le responsable de traitement ne peut se prévaloir de l'article 11 RGPD pour écarter les demandes d'exercice des droits prévus par le RGPD."
+    verification_points:
+      - "Mécanismes de correspondance"
+      - "Procédure documentée"
+      - "Pas d'invocation article 11"
+    gcp_components:
+      - "Custom workflow"
+    artifacts:
+      - "Procédure d'identification"
+
+  GOV-DRO-6:
+    category: GOV-DRO
+    checklist_ref: "9.7"
+    title: "Mécanismes alimentation pour droits"
+    description: "Des mécanismes d'alimentation de l'entrepôt permettent aux personnes d'exercer de façon pérenne leur droit d'opposition et peuvent constituer un moyen de réidentifier les données des personnes exerçant leurs autres droits."
+    verification_points:
+      - "Mécanisme d'opposition pérenne"
+      - "Possibilité de réidentification pour droits"
+    gcp_components:
+      - "Custom workflow"
+      - "Audit logs"
+
+  # ============================================
+  # GOV-SOU - SOUS-TRAITANTS (Section 11)
+  # ============================================
+  GOV-SOU-1:
+    category: GOV-SOU
+    checklist_ref: "11.1"
+    title: "Contrat sous-traitant article 28"
+    description: "En cas de recours à un prestataire : un contrat est conclu avec celui-ci conformément aux dispositions de l'article 28 RGPD. La répartition des responsabilités en matière de sécurité et de gestion des violations de données entre le responsable de l'entrepôt et le prestataire est prévue par le contrat."
+    verification_points:
+      - "Contrat conforme article 28 RGPD"
+      - "Répartition des responsabilités sécurité"
+      - "Gestion des violations définie"
+    gcp_components:
+      - "N/A (organizational - contract with Thales/S3NS)"
+    artifacts:
+      - "Contrat de sous-traitance"
+      - "Annexe sécurité"
+
+  GOV-SOU-2:
+    category: GOV-SOU
+    checklist_ref: "11.2"
+    title: "Registre des activités du sous-traitant"
+    description: "Le prestataire tient un registre des activités de traitement dans les conditions posées à l'article 30.2 RGPD."
+    verification_points:
+      - "Registre tenu par sous-traitant"
+      - "Conformité article 30.2"
+    gcp_components:
+      - "N/A (organizational - Thales/S3NS responsibility)"
+    artifacts:
+      - "Registre sous-traitant"
+
+  GOV-SOU-3:
+    category: GOV-SOU
+    checklist_ref: "11.3"
+    title: "Juridiction du sous-traitant"
+    description: "Le sous-traitant auquel l'entrepôt a recours relève exclusivement des juridictions de l'Union européennes ou d'un pays considéré comme adéquat au sens de l'article 45 du RGPD."
+    verification_points:
+      - "Sous-traitant dans l'UE"
+      - "Ou pays adéquat article 45"
+      - "Pas de juridiction extra-UE"
+    gcp_components:
+      - "S3NS (France)"
+      - "Region u-france-east1"
+    artifacts:
+      - "Attestation localisation"
+
+  GOV-SOU-4:
+    category: GOV-SOU
+    checklist_ref: "11.4"
+    title: "Certification HDS"
+    description: "Si le sous-traitant est recruté pour l'hébergement, le stockage ou la conservation des données : il est agréé ou certifié hébergeur de données de santé selon les dispositions du code de la santé publique."
+    verification_points:
+      - "Certification HDS valide"
+      - "Agrément selon code santé publique"
+    gcp_components:
+      - "S3NS HDS certification"
+    artifacts:
+      - "Certificat HDS"
+
+  # ============================================
+  # GOV-TRA - TRANSFERTS HORS UE (Section 12)
+  # ============================================
+  GOV-TRA-1:
+    category: GOV-TRA
+    checklist_ref: "12.2"
+    title: "Pas de transfert hors UE"
+    description: "La mise en place et le fonctionnement de l'entrepôt n'entraînent pas le transfert de données personnelles, directement ou indirectement identifiantes, hors de l'Union européenne ou à destination d'un pays ne disposant pas d'un niveau de protection adéquat."
+    verification_points:
+      - "Pas de transfert hors UE"
+      - "Pas de transfert indirect"
+      - "Hébergement en France/UE"
+      - "Pas d'accès distant hors UE"
+    gcp_components:
+      - "S3NS (France only)"
+      - "Region u-france-east1"
+      - "VPC Service Controls"
+    artifacts:
+      - "Attestation localisation données"
+
+  # ============================================
+  # GOV-AIP - AIPD (Section 13)
+  # ============================================
+  GOV-AIP-1:
+    category: GOV-AIP
+    checklist_ref: "13.1"
+    title: "Réalisation AIPD"
+    description: "Une analyse d'impact sur la protection des données complète et répondant aux exigences de l'article 35 du RGPD a été réalisée."
+    verification_points:
+      - "AIPD réalisée"
+      - "Conformité article 35 RGPD"
+      - "Tous les risques analysés"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Document AIPD"
+
+  GOV-AIP-2:
+    category: GOV-AIP
+    checklist_ref: "13.4"
+    title: "Mise à jour AIPD"
+    description: "L'analyse d'impact est réexaminée et mise à jour régulièrement, notamment en cas de changement substantiel intervenant dans le traitement ou en cas de nouveaux risques pour les personnes concernées."
+    verification_points:
+      - "Réexamen régulier"
+      - "Mise à jour si changement"
+      - "Mise à jour si nouveaux risques"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Historique versions AIPD"
+
+  # ============================================
+  # SEC-RES - SÉCURITÉ RÉSEAU (Section 10)
+  # ============================================
+  SEC-RES-1:
+    category: SEC-RES
+    checklist_ref: "SEC-RES-1"
+    title: "Cloisonnement réseau"
+    description: "Des mesures de cloisonnement séparant les flux réseau spécifiques à l'entrepôt du reste des flux du système d'information ont été mises en place sur le réseau de communication au sein duquel l'entrepôt est hébergé ou rendu accessible."
+    verification_points:
+      - "VPC dédié et isolé pour l'EDS"
+      - "Absence de peering non autorisé"
+      - "Segmentation par subnets dédiés"
+      - "Séparation des environnements (dev/prod)"
+    gcp_components:
+      - "VPC Network"
+      - "Subnets"
+      - "VPC Peering"
+      - "Shared VPC"
+
+  SEC-RES-2:
+    category: SEC-RES
+    checklist_ref: "SEC-RES-2"
+    title: "Filtrage des flux réseau"
+    description: "Des mesures de filtrage sont mises en œuvre afin de restreindre l'émission et la réception de ces flux réseau aux seules machines spécifiquement identifiées et autorisées pour le fonctionnement de l'entrepôt."
+    verification_points:
+      - "Firewall rules avec source/destination spécifiques"
+      - "Network tags pour identification des machines"
+      - "Kubernetes NetworkPolicies"
+      - "Service accounts pour workload identity"
+      - "VPC Service Controls"
+      - "Règles deny-all par défaut"
+    gcp_components:
+      - "Firewall Rules"
+      - "Network Tags"
+      - "Service Accounts"
+      - "VPC Service Controls"
+      - "Kubernetes NetworkPolicy"
+
+  SEC-RES-3:
+    category: SEC-RES
+    checklist_ref: "SEC-RES-3"
+    title: "Chiffrement des transmissions"
+    description: "Toutes les transmissions de données depuis ou vers l'entrepôt, ainsi que tous les flux de données internes à l'entrepôt, font l'objet de mesures de chiffrement conformes à l'annexe B1 du référentiel général de sécurité (« RGS ») afin d'en garantir la confidentialité."
+    verification_points:
+      - "TLS 1.2+ pour tous les flux"
+      - "Certificats valides et gérés"
+      - "mTLS entre services internes"
+      - "Chiffrement des flux inter-zones"
+      - "Conformité RGS Annexe B1"
+    gcp_components:
+      - "SSL Policies"
+      - "Certificate Manager"
+      - "Service Mesh (Istio)"
+      - "Private Service Connect"
+
+  # ============================================
+  # SEC-LOG - SÉCURITÉ LOGIQUE ET STOCKAGE (Section 10)
+  # ============================================
+  SEC-LOG-1:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-1"
+    title: "Séparation des systèmes"
+    description: "Les données personnelles faisant partie de l'entrepôt sont collectées ou stockées sur des systèmes et bases de données distincts de ceux assurant la prise en charge des patients."
+    verification_points:
+      - "Projet GCP dédié pour l'EDS"
+      - "Bases de données séparées du SI de soin"
+      - "Aucune connexion directe avec les systèmes de production clinique"
+      - "Isolation réseau complète"
+    gcp_components:
+      - "GCP Projects"
+      - "BigQuery Datasets"
+      - "Cloud SQL"
+      - "VPC isolation"
+
+  SEC-LOG-2:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-2"
+    title: "Chiffrement au repos"
+    description: "Les données personnelles sont chiffrées au repos par des algorithmes et tailles de clé conformes à l'annexe B1 du RGS, et une procédure opérationnelle de gestion des clés a été formalisée."
+    verification_points:
+      - "CMEK (Customer-Managed Encryption Keys)"
+      - "Algorithmes conformes RGS (AES-256)"
+      - "Procédure de gestion des clés documentée"
+      - "Rotation des clés configurée"
+      - "Séparation des projets KMS"
+    gcp_components:
+      - "Cloud KMS"
+      - "CMEK on GCS"
+      - "CMEK on BigQuery"
+      - "CMEK on Disks"
+
+  SEC-LOG-3:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-3"
+    title: "Chiffrement des sauvegardes"
+    description: "Les sauvegardes de l'entrepôt font l'objet d'un chiffrement au repos conforme à l'annexe B1 du RGS."
+    verification_points:
+      - "Sauvegardes chiffrées avec CMEK"
+      - "Clés de sauvegarde distinctes si nécessaire"
+      - "Snapshots chiffrés"
+      - "Exports BigQuery chiffrés"
+    gcp_components:
+      - "GCS Backup buckets"
+      - "BigQuery exports"
+      - "Disk snapshots"
+      - "Cloud SQL backups"
+
+  SEC-LOG-4:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-4"
+    title: "Séparation cryptographique des données identifiantes"
+    description: "Dans le cas où des données directement identifiantes ou des tables de correspondance sont stockées dans l'entrepôt, celles-ci sont séparées logiquement des données pseudonymisées par des moyens cryptographiques. Par exemple : les données administratives des patients et les tables de correspondance sont chiffrées avec des clés différentes de celles utilisées pour chiffrer les données de santé de l'entrepôt."
+    verification_points:
+      - "Clés KMS distinctes pour données identifiantes"
+      - "Clés KMS distinctes pour tables de correspondance"
+      - "Clés KMS distinctes pour données de santé"
+      - "Documentation de la séparation cryptographique"
+    gcp_components:
+      - "Cloud KMS (multiple keyrings)"
+      - "BigQuery column-level encryption"
+      - "IAM sur les clés"
+
+  SEC-LOG-5:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-5"
+    title: "Séparation des accès aux données"
+    description: "L'accès aux deux catégories de données séparées définies à l'exigence SEC-LOG-4 est effectué via des comptes utilisateur différents, ou via un seul compte utilisateur devant choisir à la connexion un des profils d'habilitation différents qui lui sont attribués."
+    verification_points:
+      - "Comptes séparés ou profils distincts"
+      - "IAM granulaire par catégorie de données"
+      - "Pas d'accès simultané aux deux catégories"
+      - "Audit des accès par catégorie"
+    gcp_components:
+      - "IAM Roles"
+      - "IAM Conditions"
+      - "Service Accounts"
+      - "BigQuery authorized views"
+
+  SEC-LOG-6-1:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-6.1"
+    title: "Chiffrement distinct des données génétiques"
+    description: "Dans le cas où des données génétiques ou de suivi de localisation sont collectées, celles-ci font l'objet d'un chiffrement distinct avec une clé spécifique par rapport aux autres données de l'entrepôt."
+    verification_points:
+      - "Clé KMS dédiée aux données génétiques"
+      - "Clé KMS dédiée aux données de localisation"
+      - "Séparation des données génétiques"
+    gcp_components:
+      - "Cloud KMS (dedicated keys)"
+      - "Audit logging"
+
+  SEC-LOG-6-2:
+    category: SEC-LOG
+    checklist_ref: "SEC-LOG-6.2"
+    title: "Accès clé données génétiques"
+    description: "La clé de déchiffrement des données génétiques ou de suivi de localisation n'est mobilisable que par les profils d'habilitation responsables de l'alimentation de l'entrepôt et de l'exportation de données vers un espace de travail."
+    verification_points:
+      - "IAM restrictif sur clés génétiques"
+      - "Accès limité aux profils d'alimentation/export"
+      - "Audit des accès aux clés"
+    gcp_components:
+      - "IAM bindings"
+      - "Audit logging"
+
+  # ============================================
+  # SEC-ALI - ALIMENTATION (Section 10)
+  # ============================================
+  SEC-ALI-1:
+    category: SEC-ALI
+    checklist_ref: "SEC-ALI-1"
+    title: "Sécurité des circuits de collecte"
+    description: "Les circuits de collecte des données font l'objet de mesures de sécurité appropriées. Par exemple : les répertoires de transit sont purgés régulièrement. Un contrôle d'accès strict aux données collectées est mis en place."
+    verification_points:
+      - "Buckets de transit avec lifecycle policy"
+      - "Purge automatique des données temporaires"
+      - "IAM restrictif sur les zones de transit"
+      - "Chiffrement des données en transit"
+      - "Monitoring des zones de collecte"
+    gcp_components:
+      - "GCS lifecycle policies"
+      - "Cloud Functions (cleanup)"
+      - "IAM"
+      - "Cloud Monitoring"
+
+  SEC-ALI-2:
+    category: SEC-ALI
+    checklist_ref: "SEC-ALI-2"
+    title: "Authentification forte pour saisie manuelle"
+    description: "Dans le cas où l'entrepôt est alimenté manuellement via des logiciels de saisie autorisant également la consultation des données saisies, les accès à ces logiciels sont sécurisés via une authentification forte conforme à l'exigence SEC-AUT-1."
+    verification_points:
+      - "MFA obligatoire sur les interfaces de saisie"
+      - "SSO avec authentification forte"
+      - "Session timeout configuré"
+      - "Audit des connexions"
+    gcp_components:
+      - "Cloud Identity"
+      - "IAP (Identity-Aware Proxy)"
+      - "Cloud Audit Logs"
+
+  # ============================================
+  # SEC-PSE - PSEUDONYMISATION (Section 10)
+  # ============================================
+  SEC-PSE-1-1:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-1.1"
+    title: "Pas de réutilisation numéro interne"
+    description: "Aucun numéro interne, tel qu'un numéro de dossier patient, n'est directement réutilisé comme identifiant au sein de l'entrepôt."
+    verification_points:
+      - "Pas de réutilisation IPP"
+      - "Pas de réutilisation numéro dossier"
+      - "Identifiant généré spécifiquement"
+    gcp_components:
+      - "Dataflow (transformation)"
+      - "BigQuery UDF"
+
+  SEC-PSE-1-2:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-1.2"
+    title: "Identifiant pseudonyme unique"
+    description: "Un identifiant pseudonyme unique est utilisé, permettant le cas échéant la correspondance entre les données pseudonymisées stockées dans l'entrepôt et des données directement identifiantes."
+    verification_points:
+      - "Identifiant unique par patient"
+      - "Correspondance possible si nécessaire"
+      - "Table de correspondance sécurisée"
+    gcp_components:
+      - "BigQuery"
+      - "Cloud DLP"
+
+  SEC-PSE-1-3:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-1.3"
+    title: "Génération cryptographique sécurisée"
+    description: "Cet identifiant pseudonyme unique est dédié à un seul entrepôt et est généré par une fonction de hachage cryptographique résistante aux attaques par force brute ou un générateur de nombres pseudo-aléatoires cryptographiquement sûr."
+    verification_points:
+      - "Fonction de hachage conforme (SHA-256 minimum)"
+      - "Ou générateur CSPRNG"
+      - "Unicité de l'identifiant par entrepôt"
+      - "Résistance aux attaques force brute"
+    gcp_components:
+      - "Cloud DLP"
+      - "Dataflow"
+      - "BigQuery UDF"
+
+  SEC-PSE-1-4:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-1.4"
+    title: "Pseudonymisation préalable"
+    description: "Les données sont pseudonymisées préalablement à leur intégration dans l'entrepôt."
+    verification_points:
+      - "Pseudonymisation avant intégration"
+      - "Pipeline de transformation"
+      - "Pas de données identifiantes dans l'entrepôt principal"
+    gcp_components:
+      - "Dataflow"
+      - "Cloud DLP"
+
+  SEC-PSE-2:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-2"
+    title: "Repseudonymisation des jeux existants"
+    description: "Dans le cas où l'entrepôt intègre des jeux de données existants déjà pseudonymisés, un nouveau numéro pseudonyme unique respectant les conditions de l'exigence SEC-PSE-1 est généré lors de l'alimentation de l'entrepôt."
+    verification_points:
+      - "Processus de repseudonymisation documenté"
+      - "Table de correspondance ancien/nouveau pseudonyme"
+      - "Nouveau pseudonyme conforme SEC-PSE-1"
+    gcp_components:
+      - "Dataflow"
+      - "BigQuery"
+
+  SEC-PSE-3:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-3"
+    title: "Pseudonymisation des professionnels de santé"
+    description: "Dans le cas où des données relatives aux professionnels de santé sont collectées, ces données sont pseudonymisées."
+    verification_points:
+      - "Pseudonymisation des identifiants professionnels"
+      - "Traitement identique aux données patients"
+    gcp_components:
+      - "Cloud DLP"
+      - "Dataflow"
+
+  SEC-PSE-4:
+    category: SEC-PSE
+    checklist_ref: "SEC-PSE-4"
+    title: "Masquage des documents non structurés"
+    description: "Dans le cas où des documents non structurés sont ajoutés à l'entrepôt, ceux-ci font l'objet d'une étape de suppression ou de masquage avant leur intégration dans l'entrepôt. L'opération de masquage ou suppression est appliquée à la fois au contenu visible des documents (comme les entêtes des courriers et les cartouches des images), aux métadonnées contenues dans ces fichiers (comme le nom de l'opérateur d'imagerie) et aux attributs des fichiers (comme leur nom). Cette étape consiste à supprimer les données identifiantes des patients et des professionnels de santé ou à les remplacer par des termes génériques ou des données fictives."
+    verification_points:
+      - "Pipeline de déidentification automatique"
+      - "Masquage des NIR, noms, prénoms, etc."
+      - "Traitement des métadonnées DICOM"
+      - "Nettoyage des attributs de fichiers"
+      - "Validation manuelle si nécessaire"
+    gcp_components:
+      - "Cloud DLP"
+      - "Document AI"
+      - "Dataflow"
+
+  # ============================================
+  # SEC-PHY - SÉCURITÉ PHYSIQUE (Section 10)
+  # ============================================
+  SEC-PHY-1:
+    category: SEC-PHY
+    checklist_ref: "SEC-PHY-1"
+    title: "Sécurité physique des infrastructures"
+    description: "L'accès physique aux serveurs et aux locaux hébergeant les infrastructures de l'entrepôt est sécurisé par des mesures de protection adéquates ; en particulier, des mesures de contrôle d'accès physique."
+    verification_points:
+      - "Datacenter certifié (ISO 27001, SOC2)"
+      - "Contrôle d'accès physique"
+      - "Vidéosurveillance"
+      - "Certifications S3NS/Thales"
+      - "Localisation en France/UE"
+    gcp_components:
+      - "S3NS datacenter certifications"
+      - "Region u-france-east1"
+    artifacts:
+      - "Datacenter certifications"
+      - "Physical security attestation"
+
+  # ============================================
+  # SEC-HAB - HABILITATIONS (Section 10)
+  # ============================================
+  SEC-HAB-1:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-1"
+    title: "Profils d'habilitation"
+    description: "Différents profils d'habilitation sont prévus afin de gérer les accès aux données en tant que besoin et de façon exclusive."
+    verification_points:
+      - "Rôles IAM personnalisés définis"
+      - "Profils documentés et justifiés"
+      - "Séparation des privilèges"
+      - "Principe du moindre privilège"
+    gcp_components:
+      - "IAM Custom Roles"
+      - "IAM Bindings"
+      - "Resource hierarchy"
+
+  SEC-HAB-2:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-2"
+    title: "Granularité des accès"
+    description: "Une granularité des accès aux données est prévue pour chaque profil d'habilitation, tout en respectant l'exigence SEC-LOG-5 relative au cloisonnement des tables de correspondance et données directement identifiantes. Par exemple : un profil peut contenir soit un accès uniquement à des données agrégées et/ou un accès à des données pseudonymisées, soit un accès uniquement à des données directement identifiantes."
+    verification_points:
+      - "Accès granulaire par dataset/table"
+      - "Vues autorisées (authorized views)"
+      - "Row-level security si applicable"
+      - "Pas de cumul d'accès incompatibles"
+    gcp_components:
+      - "BigQuery authorized views"
+      - "BigQuery row-level security"
+      - "IAM conditions"
+      - "Data Catalog policies"
+
+  SEC-HAB-3:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-3"
+    title: "Procédure d'habilitation"
+    description: "Les personnes autorisées à accéder aux données personnelles sont individuellement habilitées selon une procédure impliquant une validation par : une des instances assurant la gouvernance de l'entrepôt ; ou par leur responsable hiérarchique dans le cas des ingénieurs et administrateurs système et réseau."
+    verification_points:
+      - "Procédure d'habilitation documentée"
+      - "Workflow de validation formalisé"
+      - "Traçabilité des demandes/validations"
+      - "Validation par instance de gouvernance"
+    gcp_components:
+      - "IAM audit logs"
+      - "Workflow (custom)"
+
+  SEC-HAB-4:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-4"
+    title: "Accès privilégiés restreints"
+    description: "Les accès privilégiés disposant de droits étendus, notamment pour l'administration et la maintenance sont réservés à une équipe restreinte et limités au strict nécessaire."
+    verification_points:
+      - "Liste des comptes privilégiés documentée"
+      - "Équipe restreinte identifiée"
+      - "Pas de rôles Owner/Editor généralisés"
+      - "Accès just-in-time si possible"
+    gcp_components:
+      - "IAM (no primitive roles)"
+      - "Privileged Access Manager"
+      - "Audit logs"
+
+  SEC-HAB-5:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-5"
+    title: "Revue des habilitations"
+    description: "Une revue manuelle ou automatique des habilitations est réalisée régulièrement et au moins annuellement, ainsi qu'à la fin de chaque projet de recherche utilisant les données de l'entrepôt."
+    verification_points:
+      - "Revue annuelle documentée"
+      - "Revue à fin de projet"
+      - "IAM Recommender activé"
+      - "Alertes sur permissions inutilisées"
+    gcp_components:
+      - "IAM Recommender"
+      - "Policy Analyzer"
+      - "Cloud Monitoring alerts"
+
+  SEC-HAB-6:
+    category: SEC-HAB
+    checklist_ref: "SEC-HAB-6"
+    title: "Retrait des permissions"
+    description: "Les permissions d'accès sont retirées dès le retrait des habilitations, par exemple après le départ d'un collaborateur ou une modification de ses missions."
+    verification_points:
+      - "Processus de départ documenté"
+      - "Retrait automatique si possible"
+      - "Audit du retrait des accès"
+      - "Délai de retrait minimal"
+    gcp_components:
+      - "Cloud Identity"
+      - "IAM bindings"
+      - "Automation (offboarding)"
+
+  # ============================================
+  # SEC-AUT - AUTHENTIFICATION (Section 10)
+  # ============================================
+  SEC-AUT-1-1:
+    category: SEC-AUT
+    checklist_ref: "SEC-AUT-1.1"
+    title: "Authentification forte (MFA)"
+    description: "L'accès aux données personnelles est subordonné à une authentification forte (multifacteur) faisant intervenir au moins deux facteurs d'authentification distincts."
+    verification_points:
+      - "MFA obligatoire pour tous les utilisateurs"
+      - "Au moins 2 facteurs distincts"
+      - "Facteurs de catégories différentes"
+    gcp_components:
+      - "Cloud Identity MFA"
+      - "Workforce Identity Federation"
+
+  SEC-AUT-1-2:
+    category: SEC-AUT
+    checklist_ref: "SEC-AUT-1.2"
+    title: "Mot de passe conforme CNIL"
+    description: "Dans le cas où un de ces facteurs est un mot de passe, celui-ci est conforme aux recommandations de la CNIL en matière de mot de passe (délibération n° 2017-012 du 19 janvier 2017 ou toute autre mise à jour de cette recommandation)."
+    verification_points:
+      - "Politique de mot de passe CNIL"
+      - "Longueur minimale"
+      - "Complexité requise"
+      - "Expiration configurée"
+    gcp_components:
+      - "Cloud Identity password policies"
+
+  SEC-AUT-2:
+    category: SEC-AUT
+    checklist_ref: "SEC-AUT-2"
+    title: "MFA pour accès internes et externes"
+    description: "Cette authentification forte est mise en place à la fois pour les accès internes et externes à l'entrepôt."
+    verification_points:
+      - "MFA pour accès internes"
+      - "MFA pour accès externes"
+      - "Pas d'exception au MFA"
+    gcp_components:
+      - "Cloud Identity"
+      - "IAP"
+      - "BeyondCorp"
+
+  SEC-AUT-3:
+    category: SEC-AUT
+    checklist_ref: "SEC-AUT-3"
+    title: "Authentification mutuelle des serveurs"
+    description: "Toutes les transmissions de données depuis ou vers l'entrepôt, ainsi que tous les flux internes à l'entrepôt, réalisés automatiquement sans action d'un utilisateur, sont effectuées par des serveurs mutuellement authentifiés par certificat ou dispositif d'authentification équivalent. Un mot de passe seul n'est pas considéré comme un dispositif d'authentification équivalent à un certificat."
+    verification_points:
+      - "mTLS entre services"
+      - "Workload Identity pour GKE"
+      - "Service accounts avec clés gérées"
+      - "Certificats valides et renouvelés"
+      - "Pas de mot de passe seul"
+    gcp_components:
+      - "Workload Identity"
+      - "Service Accounts"
+      - "Certificate Manager"
+      - "Service Mesh (Istio mTLS)"
+
+  # ============================================
+  # SEC-ESP - ESPACES DE TRAVAIL (Section 10)
+  # ============================================
+  SEC-ESP-1:
+    category: SEC-ESP
+    checklist_ref: "SEC-ESP-1"
+    title: "Isolation des espaces de travail"
+    description: "Les données de l'entrepôt sont manipulées par les chercheurs uniquement dans des espaces de travail internes à l'entrepôt et spécifiques à chaque projet de recherche, étanches avec la base de données de l'entrepôt et étanches les uns des autres. Seuls des capacités d'échange entre les espaces de travail sont possibles pour le partage de données qui auront subi le processus d'anonymisation détaillé à l'exigence SEC-EXP-1."
+    verification_points:
+      - "Projet GCP dédié par espace de travail"
+      - "Ou namespace Kubernetes isolé"
+      - "Pas d'accès direct à l'entrepôt principal"
+      - "Isolation réseau entre espaces"
+      - "Échange uniquement de données anonymisées"
+    gcp_components:
+      - "GCP Projects (per workspace)"
+      - "BigQuery datasets isolated"
+      - "VPC isolation"
+      - "Kubernetes namespaces"
+
+  SEC-ESP-2-1:
+    category: SEC-ESP
+    checklist_ref: "SEC-ESP-2.1"
+    title: "Minimisation des données"
+    description: "Les jeux de données importées dans un espace de travail spécifique à un projet de recherche sont minimisés et limités aux seules données nécessaires au projet."
+    verification_points:
+      - "Extraction minimisée documentée"
+      - "Justification des données extraites"
+      - "Pas de données superflues"
+    gcp_components:
+      - "BigQuery views (minimized)"
+
+  SEC-ESP-2-2:
+    category: SEC-ESP
+    checklist_ref: "SEC-ESP-2.2 et SEC-ESP-3"
+    title: "Pseudonyme spécifique par espace"
+    description: "Un numéro pseudonyme unique spécifique à chaque espace de travail est généré dans les mêmes conditions qu'à l'exigence SEC-PSE-1. En cas de suivi de cohorte, le même numéro pseudonyme unique peut être réutilisé dans plusieurs espaces de travail."
+    verification_points:
+      - "Nouveau pseudonyme par espace"
+      - "Conforme SEC-PSE-1"
+      - "Exception cohorte documentée"
+    gcp_components:
+      - "Dataflow (re-pseudonymization)"
+      - "BigQuery"
+
+  # ============================================
+  # SEC-EXP - EXPORTATION (Section 10)
+  # ============================================
+  SEC-EXP-1:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-1"
+    title: "Export de données anonymes uniquement"
+    description: "À l'exception des données relatives aux procédures de ré-identification SEC-REI-1 à SEC-REI-3, seuls des jeux de données anonymes font l'objet d'une exportation hors de l'entrepôt ou d'un espace de travail. Le processus d'anonymisation produit un jeu de données conforme aux trois critères définis par l'avis du G29 n° 05/2014 ou à tout avis ultérieur du CEPD relatif à l'anonymisation. Cette conformité est documentée et démontrable. À défaut, si ces trois critères ne peuvent être réunis, une étude des risques de ré-identification est menée et documentée."
+    verification_points:
+      - "Processus d'anonymisation documenté"
+      - "Conformité G29/CEPD vérifiée"
+      - "Trois critères: individualisation, corrélation, inférence"
+      - "Étude de risque si critères non réunis"
+      - "Blocage technique des exports non anonymes"
+    gcp_components:
+      - "Cloud DLP"
+      - "BigQuery export controls"
+      - "VPC Service Controls (egress)"
+
+  SEC-EXP-2:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-2"
+    title: "Validation préalable des exports"
+    description: "Les exports de données sont soumis à la validation préalable d'un responsable afin d'en avaliser le principe, notamment au regard de l'exigence SEC-EXP-1."
+    verification_points:
+      - "Workflow de validation des exports"
+      - "Approbation documentée"
+      - "Responsable identifié"
+    gcp_components:
+      - "Custom workflow"
+      - "Audit logs"
+
+  SEC-EXP-3-1:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-3.1"
+    title: "Surveillance des exports"
+    description: "Les exports font l'objet d'une surveillance automatique ou manuelle par un opérateur spécialisé afin d'en vérifier le caractère anonyme."
+    verification_points:
+      - "Monitoring automatique des exports"
+      - "DLP scanning sur les exports"
+      - "Opérateur spécialisé si manuel"
+    gcp_components:
+      - "Cloud DLP"
+      - "Cloud Monitoring"
+
+  SEC-EXP-3-2:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-3.2"
+    title: "Quarantaine exports non conformes"
+    description: "Dans le cas où cette surveillance est automatique, tout export identifié comme non conforme fait l'objet d'une remontée d'alerte et d'une mise en quarantaine dans l'entrepôt, puis est vérifié manuellement par un responsable spécifiquement formé et spécifiquement habilité."
+    verification_points:
+      - "Alertes sur données sensibles détectées"
+      - "Zone de quarantaine"
+      - "Vérification manuelle des alertes"
+      - "Responsable formé et habilité"
+    gcp_components:
+      - "Alerting"
+      - "GCS quarantine bucket"
+
+  SEC-EXP-4:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-4"
+    title: "Restitutions anonymes uniquement"
+    description: "Les systèmes mis en place dans l'entrepôt relatifs à la production d'indicateurs et au pilotage stratégique de l'activité d'un établissement de santé ne permettent que des restitutions anonymes, y compris en tenant compte des fonctionnalités de filtrage et de sélection de ces restitutions. Ce processus de restitution est conforme aux trois critères définis par l'avis du G29 n° 05/2014 ou à tout avis ultérieur du CEPD relatif à l'anonymisation."
+    verification_points:
+      - "Dashboards avec données agrégées"
+      - "Seuils de k-anonymat"
+      - "Contrôle des filtres (pas de re-identification)"
+      - "Documentation de conformité G29"
+    gcp_components:
+      - "Looker (anonymized views)"
+      - "BigQuery aggregations"
+
+  SEC-EXP-5:
+    category: SEC-EXP
+    checklist_ref: "SEC-EXP-5"
+    title: "Export des restitutions"
+    description: "Les restitutions mentionnées à l'exigence SEC-EXP-4 sont exportées conformément aux exigences SEC-EXP-2 et SEC-EXP-3."
+    verification_points:
+      - "Mêmes contrôles que SEC-EXP-2"
+      - "Mêmes contrôles que SEC-EXP-3"
+    gcp_components:
+      - "See SEC-EXP-2 and SEC-EXP-3"
+
+  # ============================================
+  # SEC-SEN - SENSIBILISATION (Section 10)
+  # ============================================
+  SEC-SEN-1:
+    category: SEC-SEN
+    checklist_ref: "SEC-SEN-1"
+    title: "Formation au secret médical"
+    description: "Chaque personne habilitée à accéder à l'entrepôt est formée au respect du secret médical et sensibilisée régulièrement aux risques et obligations inhérents au traitement de données de santé."
+    verification_points:
+      - "Programme de formation documenté"
+      - "Attestations de formation"
+      - "Sensibilisation régulière (annuelle)"
+      - "Contenu couvrant le secret médical"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Training program"
+      - "Training records"
+
+  SEC-SEN-2:
+    category: SEC-SEN
+    checklist_ref: "SEC-SEN-2"
+    title: "Charte de confidentialité"
+    description: "Chaque personne habilitée à accéder à l'entrepôt signe une charte de confidentialité précisant notamment ses obligations au regard de la protection des données personnelles de santé et au regard des mesures de sécurité mises en place dans l'entrepôt, ainsi que les sanctions afférentes au non-respect de ces obligations."
+    verification_points:
+      - "Charte de confidentialité rédigée"
+      - "Signature obligatoire avant accès"
+      - "Sanctions documentées"
+      - "Conservation des chartes signées"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Confidentiality charter"
+      - "Signed charters registry"
+
+  SEC-SEN-3-1:
+    category: SEC-SEN
+    checklist_ref: "SEC-SEN-3.1"
+    title: "Sécurité des postes de travail"
+    description: "Les postes de travail des personnes habilitées à accéder à l'entrepôt y compris les utilisateurs externes accédant uniquement aux espaces de travail, font l'objet de mesures de sécurité spécifiques, par exemple en mettant en place des comptes nominatifs, une authentification adéquate, un verrouillage automatique des sessions, un chiffrement des supports de stockage et des mesures de filtrage."
+    verification_points:
+      - "Comptes nominatifs obligatoires"
+      - "Verrouillage automatique des sessions"
+      - "Chiffrement des disques"
+      - "Filtrage réseau"
+    gcp_components:
+      - "BeyondCorp"
+      - "Endpoint Verification"
+      - "Context-Aware Access"
+    artifacts:
+      - "Workstation security policy"
+
+  SEC-SEN-3-2:
+    category: SEC-SEN
+    checklist_ref: "SEC-SEN-3.2"
+    title: "Convention postes externes"
+    description: "Dans le cas où les postes de travail ne sont pas sous le contrôle du responsable de traitement, les mesures de sécurité à mettre en place sur les postes de travail sont encadrées au moyen d'une convention entre les parties concernées."
+    verification_points:
+      - "Convention pour postes externes"
+      - "Mesures de sécurité définies"
+      - "Signature des parties"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "External party convention"
+
+  # ============================================
+  # SEC-JOU - JOURNALISATION (Section 10)
+  # ============================================
+  SEC-JOU-1:
+    category: SEC-JOU
+    checklist_ref: "SEC-JOU-1"
+    title: "Journalisation des actions utilisateurs"
+    description: "Les actions des utilisateurs des espaces de travail de l'entrepôt font l'objet de mesures de journalisation. En particulier, les connexions à l'entrepôt (identifiants, date et heure), les requêtes et opérations réalisées sont tracées."
+    verification_points:
+      - "Data Access Logs activés"
+      - "BigQuery audit logs"
+      - "Connexions tracées (qui, quand)"
+      - "Requêtes tracées"
+      - "Opérations CRUD tracées"
+    gcp_components:
+      - "Cloud Audit Logs"
+      - "BigQuery Audit"
+      - "Data Access Logs"
+
+  SEC-JOU-2:
+    category: SEC-JOU
+    checklist_ref: "SEC-JOU-2"
+    title: "Traçabilité des administrateurs"
+    description: "Les accès des ingénieurs et administrateurs système et réseau sont effectués à travers un système spécifique assurant une authentification forte ainsi que la traçabilité détaillée des accès et actions réalisés. Par exemple, un bastion d'administration peut être utilisé pour contrôler les accès et enregistrer les sessions."
+    verification_points:
+      - "Bastion d'administration en place"
+      - "Enregistrement des sessions admin"
+      - "Authentification forte pour admins"
+      - "Logs détaillés des actions"
+    gcp_components:
+      - "Bastion Host"
+      - "IAP"
+      - "Cloud Audit Logs (Admin Activity)"
+      - "Session Recording"
+
+  SEC-JOU-3:
+    category: SEC-JOU
+    checklist_ref: "SEC-JOU-3"
+    title: "Contrôle des traces"
+    description: "Un contrôle des traces est réalisé régulièrement et au moins bimestriellement, ainsi qu'à la fin de chaque période d'habilitation liée à un projet de recherche. Ce contrôle est réalisé par : une solution réalisant une surveillance automatique avec une remontée d'alertes traitées manuellement par un opérateur habilité ; ou par un contrôle semi-automatique via exécution de programmes permettant une sélection des traces anormales, suivi d'une relecture manuelle par un opérateur habilité."
+    verification_points:
+      - "Contrôle bimestriel documenté"
+      - "Contrôle à fin de projet"
+      - "Alertes automatiques configurées"
+      - "Procédure de traitement des alertes"
+      - "Opérateur habilité identifié"
+    gcp_components:
+      - "Cloud Monitoring"
+      - "Security Command Center"
+      - "Log Analytics"
+      - "Alerting policies"
+
+  SEC-JOU-4:
+    category: SEC-JOU
+    checklist_ref: "SEC-JOU-4"
+    title: "Conservation des traces"
+    description: "Les traces de journalisation définies aux exigences SEC-JOU-1 et SEC-JOU-2 sont conservées pendant une durée comprise entre 6 mois et un an."
+    verification_points:
+      - "Retention policy de 6 mois minimum"
+      - "Retention policy de 1 an maximum"
+      - "Export vers stockage long terme si nécessaire"
+      - "Protection contre la modification"
+    gcp_components:
+      - "Cloud Logging retention"
+      - "Log Router (export)"
+      - "GCS bucket (logs archive)"
+      - "Bucket Lock"
+
+  # ============================================
+  # SEC-REI - RÉIDENTIFICATION (Section 10)
+  # ============================================
+  SEC-REI-1:
+    category: SEC-REI
+    checklist_ref: "SEC-REI-1"
+    title: "Procédure d'exercice des droits"
+    description: "Le responsable de traitement a mis en place une procédure opérationnelle sécurisée afin d'assurer l'exercice des droits des personnes et le cas échéant la levée du pseudonymat et la bonne ré-identification des personnes concernées. Cette procédure permet, à partir des informations supplémentaires nécessaires à l'identification unique de la personne, de retrouver ou de calculer le numéro pseudonyme unique correspondant, puis de sélectionner dans l'entrepôt, avec ce seul numéro pseudonyme unique, les données correspondant au demandeur et d'effectuer les opérations nécessaires au bon exercice de ses droits."
+    verification_points:
+      - "Procédure documentée"
+      - "Workflow sécurisé"
+      - "Mécanisme de calcul/recherche du pseudonyme"
+      - "Traçabilité des demandes"
+    gcp_components:
+      - "Custom workflow"
+      - "Audit logs"
+    artifacts:
+      - "Rights exercise procedure"
+
+  SEC-REI-2:
+    category: SEC-REI
+    checklist_ref: "SEC-REI-2"
+    title: "Procédure de recontact"
+    description: "Le cas échéant, et en cas de nécessité dûment justifiée et documentée, le responsable de traitement a mis en place une procédure opérationnelle sécurisée afin de recontacter des patients pour leur proposer de participer à des recherches. Cette procédure permet, à partir d'une liste de critères médicaux, de sélectionner les identifiants pseudonymes uniques correspondants aux patients visés, puis, en mobilisant la ou les tables de correspondance de l'entrepôt avec ces seuls pseudonymes, de sélectionner les données identifiantes correspondant à ces patients afin de les exporter pour cette seule finalité."
+    verification_points:
+      - "Procédure de recontact documentée"
+      - "Justification obligatoire"
+      - "Workflow sécurisé"
+      - "Export limité aux données identifiantes nécessaires"
+    gcp_components:
+      - "Audit logs"
+    artifacts:
+      - "Recontact procedure"
+
+  SEC-REI-3:
+    category: SEC-REI
+    checklist_ref: "SEC-REI-3"
+    title: "Procédure d'urgence médicale"
+    description: "Le cas échéant, le responsable de traitement a mis en place une procédure opérationnelle sécurisée afin de ré-identifier des patients en cas d'urgence médicale. Cette procédure permet, en mobilisant la ou les tables de correspondance de l'entrepôt, de sélectionner les données identifiantes des patients concernés à partir de leur numéro pseudonyme unique, et de les exporter pour cette seule finalité."
+    verification_points:
+      - "Procédure d'urgence documentée"
+      - "Accès d'urgence sécurisé"
+      - "Traçabilité des urgences"
+      - "Validation a posteriori"
+    gcp_components:
+      - "Audit logs"
+    artifacts:
+      - "Emergency procedure"
+
+  SEC-REI-4:
+    category: SEC-REI
+    checklist_ref: "SEC-REI-4"
+    title: "Habilitations de réidentification restreintes"
+    description: "Les habilitations et accès relatifs aux procédures de ré-identification définies aux exigences SEC-REI-1 à SEC-REI-3 sont uniquement réservés à une équipe restreinte et limités au strict nécessaire. Les membres de cette équipe restreinte sont formés spécifiquement à cette procédure."
+    verification_points:
+      - "Équipe restreinte identifiée"
+      - "Formation spécifique documentée"
+      - "Accès strictement limité"
+      - "Liste nominative des habilités"
+    gcp_components:
+      - "IAM (restricted)"
+      - "Audit logs"
+    artifacts:
+      - "Authorized team list"
+      - "Training records"
+
+  SEC-REI-5:
+    category: SEC-REI
+    checklist_ref: "SEC-REI-5"
+    title: "Gestion des risques de réidentification"
+    description: "Le responsable de traitement a mis en œuvre les mesures adéquates pour gérer les risques inhérents à ces procédures de ré-identification et notamment pour garantir qu'elles ne soient utilisables que dans le cas d'une demande émanant effectivement d'une personne concernée ou d'un professionnel de santé dûment habilité."
+    verification_points:
+      - "Vérification d'identité du demandeur"
+      - "Contrôle anti-fraude"
+      - "Audit des demandes"
+      - "Mesures techniques de protection"
+    gcp_components:
+      - "Identity verification"
+      - "Audit logs"
+
+  # ============================================
+  # SEC-INC - INCIDENTS (Section 10)
+  # ============================================
+  SEC-INC-1:
+    category: SEC-INC
+    checklist_ref: "SEC-INC-1"
+    title: "Procédure de gestion des incidents"
+    description: "Le responsable de traitement a mis en place une procédure de gestion et de traitement des incidents de sécurité et des violations de données personnelles, précisant les rôles et responsabilités et les actions à mener en cas de survenue de tels incidents."
+    verification_points:
+      - "Procédure documentée"
+      - "Rôles et responsabilités définis"
+      - "Actions à mener détaillées"
+      - "Chaîne d'escalade claire"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Incident response procedure"
+      - "RACI matrix"
+
+  SEC-INC-2:
+    category: SEC-INC
+    checklist_ref: "SEC-INC-2"
+    title: "Registre des violations"
+    description: "Tout incident de sécurité, d'origine malveillante ou non et se produisant de manière intentionnelle ou non, ayant comme conséquence, même temporaire, de compromettre l'intégrité, la confidentialité ou la disponibilité de données personnelles, fait l'objet d'une documentation en interne dans un registre des violations."
+    verification_points:
+      - "Registre des violations en place"
+      - "Documentation systématique"
+      - "Champs obligatoires définis"
+      - "Conservation appropriée"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Breach register"
+
+  SEC-INC-3:
+    category: SEC-INC
+    checklist_ref: "SEC-INC-3"
+    title: "Notification CNIL"
+    description: "Lorsqu'un tel incident est susceptible d'engendrer un risque pour les droits et libertés des personnes concernées, la violation de données qui en résulte est notifiée à la Commission dans les conditions prévues à l'article 33 du RGPD."
+    verification_points:
+      - "Procédure de notification CNIL"
+      - "Délai de 72h respecté"
+      - "Template de notification"
+      - "Contact CNIL identifié"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "CNIL notification procedure"
+      - "Notification template"
+
+  SEC-INC-4:
+    category: SEC-INC
+    checklist_ref: "SEC-INC-4"
+    title: "Communication aux personnes concernées"
+    description: "Dans l'hypothèse où la violation est susceptible d'engendrer un risque élevé pour les droits et libertés d'une personne physique, le responsable de traitement communique la violation des données aux personnes concernées dans les meilleurs délais, conformément à l'article 34 du RGPD."
+    verification_points:
+      - "Procédure de communication"
+      - "Critères de risque élevé définis"
+      - "Template de communication"
+      - "Moyens de communication identifiés"
+    gcp_components:
+      - "N/A (organizational)"
+    artifacts:
+      - "Data subject notification procedure"
